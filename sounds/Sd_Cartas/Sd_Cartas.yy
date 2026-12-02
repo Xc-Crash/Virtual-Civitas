@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"Sd_Cartas",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":52.584488,
+  "exportDir":"",
+  "name":"Sd_Cartas",
+  "parent":{
+    "name":"Sons",
+    "path":"folders/Sons.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"Sd_Cartas.mp3",
+  "volume":1.0,
+}
