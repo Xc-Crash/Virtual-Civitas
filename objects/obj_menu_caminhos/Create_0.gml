@@ -20,3 +20,4 @@ caminho_selecionado = 0;
 texto_exibido = "";
 char_index = 0;
 velocidade_texto = 0.5;
+image_speed = 4 / 60;
