@@ -85,7 +85,7 @@ baixo = false;
 hveloc = 0;
 vveloc = 0;
 
-veloc = 3;
+veloc = 1.5;
 
 #endregion
 

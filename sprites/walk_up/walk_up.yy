@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"walk_up",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":169,
-  "bbox_left":5,
-  "bbox_right":99,
-  "bbox_top":0,
+  "bbox_left":29,
+  "bbox_right":75,
+  "bbox_top":134,
   "collisionKind":1,
   "collisionTolerance":0,
   "ConfigValues":{
@@ -28,7 +28,7 @@
   ],
   "name":"walk_up",
   "nineSlice":null,
-  "origin":4,
+  "origin":7,
   "parent":{
     "name":"placeholder",
     "path":"folders/Sprites/placeholder.yy",
@@ -81,7 +81,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":50,
-    "yorigin":85,
+    "yorigin":170,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

@@ -32,5 +32,5 @@
     "path":"sprites/Spr_Parede/Spr_Parede.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }
