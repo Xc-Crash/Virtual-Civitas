@@ -1,112 +1,60 @@
-// ============================================================
-// OBJ_MENU - DRAW
-// ============================================================
+gpu_set_texfilter(false); // Mantém os botões em pixel art nítidos
 
 draw_set_font(fonte);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
-// ------------------------------------------------------------
-// FUNDO
-// ------------------------------------------------------------
+// Obs: o retângulo escuro antigo foi removido para aparecer o fundo da camada Background da sala Menu
 
-draw_set_color(make_color_rgb(20, 20, 25));
-
-draw_rectangle(
+// --- TÍTULO (LOGO EM SPRITE) ---
+var _escala_logo = 5; // Mesmo fator dos botões para manter os pixels iguais
+draw_sprite_ext(
+    Spr_logo_menu,
     0,
+    room_width / 2,
+    185, // Suba ou desça esse número para ajustar a altura
+    _escala_logo,
+    _escala_logo,
     0,
-    room_width,
-    room_height,
-    false
+    c_white,
+    1
 );
 
-// ------------------------------------------------------------
-// TÍTULO
-// ------------------------------------------------------------
-
-draw_set_color(c_white);
-
-draw_text_transformed(
-    room_width / 2,
-    180,
-    "Virtual Civitas",
-    2,
-    2,
-    0
-);
-
-// Subtítulo
-
-draw_set_color(c_gray);
-
-draw_text_transformed(
-    room_width / 2,
-    240,
-    "QUIZ",
-    1.2,
-    1.2,
-    0
-);
-
-// ------------------------------------------------------------
-// OPÇÕES
-// ------------------------------------------------------------
-
-var _menu_x = room_width / 2;
-var _menu_y = 360;
-var _espaco = 80;
-
-for (var i = 0; i < array_length(opcoes); i++) {
+// --- BOTÕES ---
+for (var i = 0; i < array_length(botoes_sprites); i++) {
+    var _y = menu_y + (i * espaco_y);
+    var _frame = 0; // Normal
     
-    var _y = _menu_y + (i * _espaco);
-    
-    // Fundo da opção selecionada
     if (i == menu_opcao) {
-        
-        draw_set_color(make_color_rgb(50, 50, 60));
-        
-        draw_rectangle(
-            _menu_x - 180,
-            _y - 35,
-            _menu_x + 180,
-            _y + 35,
-            false
-        );
-        
-        draw_set_color(c_lime);
-        
-    }
-    else {
-        draw_set_color(c_white);
+        if (confirmando) {
+            _frame = 2; // Clicado
+        } else if (!MOBILE) {
+            _frame = 1; // Selecionado (hover/teclado no PC)
+        }
     }
     
-    draw_text(
-        _menu_x,
+    draw_sprite_ext(
+        botoes_sprites[i],
+        _frame,
+        menu_x,
         _y,
-        opcoes[i]
+        escala_btn,
+        escala_btn,
+        0,
+        c_white,
+        1
     );
 }
 
-// ------------------------------------------------------------
-// INSTRUÇÃO
-// ------------------------------------------------------------
+// --- INSTRUÇÃO ---
+var _texto_guia = MOBILE
+    ? "TOQUE EM UM BOTAO"
+    : "W / S OU SETAS  |  ENTER PARA SELECIONAR";
 
-draw_set_color(c_gray);
+// Sombra atrás do texto (ajuda muito na leitura)
+draw_set_color(c_black);
+draw_text(room_width / 2 + 2, 652, _texto_guia);
 
-if (MOBILE) {
-    
-    draw_text(
-        room_width / 2,
-        650,
-        "TOQUE PARA SELECIONAR"
-    );
-    
-}
-else {
-    
-    draw_text(
-        room_width / 2,
-        650,
-        "W / S OU SETAS  •  ENTER PARA SELECIONAR"
-    );
-}
+// Cor principal da legenda (troque por c_white, c_yellow ou make_color_rgb)
+draw_set_color(c_white); // Ex: make_color_rgb(240, 245, 255) ou make_color_rgb(255, 220, 90)
+draw_text(room_width / 2, 650, _texto_guia);
