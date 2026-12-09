@@ -1,212 +1,109 @@
 // ============================================================
-// OBJ_GERENCIADOR - STEP EVENT
+// 0. CONTROLE DO INPUT (PC E MOBILE)
 // ============================================================
-
-
-// ============================================================
-// 0. CONTROLE DO INPUT
-// ============================================================
-
 var _input_pressed = false;
 var _input_down = false;
+var _mx = mouse_x;
+var _my = mouse_y;
 
 if (MOBILE) {
-    
     _input_pressed = device_mouse_check_button_pressed(0, mb_left);
-    _input_down = device_mouse_check_button(0, mb_left);
-    
+    _input_down    = device_mouse_check_button(0, mb_left);
+    _mx            = device_mouse_x(0);
+    _my            = device_mouse_y(0);
 } else {
-    
     _input_pressed = mouse_check_button_pressed(mb_left);
-    _input_down = mouse_check_button(mb_left);
+    _input_down    = mouse_check_button(mb_left);
 }
-
 
 // ============================================================
 // 1. LIBERA O BLOQUEIO SOMENTE QUANDO O INPUT FOR SOLTO
 // ============================================================
-
 if (!_input_down) {
     mobile_touch_lock = false;
 }
 
-
 // ============================================================
 // 2. PUXA AS CARTAS PARA A RODADA
 // ============================================================
-
 if (game_state == "draw_cards") {
-    
     feedback_text = "";
     feedback_explanation = "";
     feedback_color = c_white;
     
-    
     if (array_length(deck) > 0) {
-        
         current_question = array_pop(deck);
-        
-        
-        // ====================================================
-        // CONFIGURAÇÃO DAS CARTAS
-        // ====================================================
         
         var _screen_center = room_width / 2;
         var _card_spacing = 260;
         
-        
         for (var i = 0; i < 3; i++) {
+            var _spawn_x = _screen_center + ((i - 1) * _card_spacing);
+            var _spawn_y = room_height - 180;
             
-            var _spawn_x =
-                _screen_center + ((i - 1) * _card_spacing);
-            
-            var _spawn_y =
-                room_height - 180;
-            
-            
-            var _card = instance_create_layer(
-                _spawn_x,
-                _spawn_y,
-                "Instances",
-                obj_carta
-            );
-            
-            
+            var _card = instance_create_layer(_spawn_x, _spawn_y, "Instances", obj_carta);
             _card.target_x = _spawn_x;
             _card.target_y = _spawn_y;
-            
             _card.option_index = i;
-            _card.option_text =
-                current_question.options[i];
+            _card.option_text = current_question.options[i];
         }
         
-        
         game_state = "waiting_answer";
-    }
-    
-    else {
-        
+    } else {
         game_state = "game_over";
-        
         feedback_text = "FIM DE JOGO!";
         feedback_color = c_red;
     }
 }
 
-
 // ============================================================
-// 3. AGUARDA O JOGADOR CLICAR EM "CONTINUAR"
+// 3. AGUARDA O JOGADOR CLICAR/TOCAR EM "CONTINUAR"
 // ============================================================
-
 if (game_state == "showing_result") {
+    var _button_w = 320;
+    var _button_h = 68;
+    var _button_x = (room_width - _button_w) / 2;
+    var _button_y = 535;
     
-    var _button_w = 300;
-    var _button_h = 60;
+    var _inside_button = (
+        _mx >= _button_x && _mx <= _button_x + _button_w &&
+        _my >= _button_y && _my <= _button_y + _button_h
+    );
     
-    var _button_x =
-        (room_width - _button_w) / 2;
-    
-    var _button_y = 540;
-    
-    
-    var _inside_button =
-        mouse_x >= _button_x
-        &&
-        mouse_x <= _button_x + _button_w
-        &&
-        mouse_y >= _button_y
-        &&
-        mouse_y <= _button_y + _button_h;
-    
-    
-    if (
-        _input_pressed
-        &&
-        !mobile_touch_lock
-        &&
-        _inside_button
-    ) {
-        
+    if (_input_pressed && !mobile_touch_lock && _inside_button) {
         mobile_touch_lock = true;
         
-        
-        // ====================================================
-        // VITÓRIA
-        // ====================================================
-        
         if (pontos_totais >= meta_pontos) {
-            
             game_state = "victory";
-            
-            feedback_text =
-                "Parabéns! Você acertou todas as respostas!";
-            
+            feedback_text = "Parabéns! Você atingiu a meta!";
             feedback_color = c_gold;
-        }
-        
-        
-        // ====================================================
-        // FIM DAS PERGUNTAS SEM VITÓRIA
-        // ====================================================
-        
-        else if (array_length(deck) == 0) {
-            
+        } else if (array_length(deck) == 0) {
             game_state = "game_over";
-            
             feedback_text = "SEM MAIS CARTAS!";
             feedback_color = c_red;
-        }
-        
-        
-        // ====================================================
-        // PRÓXIMA PERGUNTA
-        // ====================================================
-        
-        else {
-            
+        } else {
             game_state = "draw_cards";
         }
     }
 }
 
-
 // ============================================================
-// 4. REINICIAR SOMENTE QUANDO HOUVER VITÓRIA
+// 4. REINICIAR NA VITÓRIA OU NO GAME OVER (PC E MOBILE)
 // ============================================================
-
-if (game_state == "victory") {
+if (game_state == "victory" || game_state == "game_over") {
+    var _restart_w = 380;
+    var _restart_h = 70;
+    var _restart_x = (room_width - _restart_w) / 2;
+    var _restart_y = 480;
     
+    var _clicou_reiniciar = (
+        _input_pressed && !mobile_touch_lock &&
+        _mx >= _restart_x && _mx <= _restart_x + _restart_w &&
+        _my >= _restart_y && _my <= _restart_y + _restart_h
+    );
     
-    // ========================================================
-    // PC
-    // ========================================================
-    
-    if (!MOBILE) {
-        
-        if (keyboard_check_pressed(ord("R"))) {
-            
-            // Reinicia o jogo INTEIRO
-            game_restart();
-        }
-    }
-    
-    
-    // ========================================================
-    // MOBILE
-    // ========================================================
-    
-    if (MOBILE) {
-        
-        if (
-            _input_pressed
-            &&
-            !mobile_touch_lock
-        ) {
-            
-            mobile_touch_lock = true;
-            
-            // Reinicia o jogo INTEIRO
-            game_restart();
-        }
+    if (_clicou_reiniciar || (!MOBILE && keyboard_check_pressed(ord("R")))) {
+        mobile_touch_lock = true;
+        game_restart();
     }
 }
