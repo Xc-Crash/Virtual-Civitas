@@ -70,3 +70,18 @@ else if (vveloc > 0)
 roda_estado();
 
 #endregion
+
+
+#region Limite da Cena
+
+x = clamp(x, sprite_width / 2, room_width - sprite_width / 2);
+y = clamp(y, sprite_height, room_height);
+
+#endregion
+
+
+#region Profundidade
+
+depth = -y;
+
+#endregion
